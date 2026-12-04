@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>휴롬 동동 HUROM DONGDONG — 집에서 빚는 생막걸리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{--ink:#1f1b17;--sub:#6f675e;--line:#e8e1d6;--bg:#fbf8f3;--onggi:#6b4430;--baekja:#f4f1ea;--cheongja:#8fae9d;--acc:#8a5a3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--acc);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.08;margin:.15em 0 .3em;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.22;margin:.2em 0 .6em;letter-spacing:-.02em}
+h3{font-size:19px;margin:0 0 .35em}
+p.lead{font-size:19px;color:var(--sub);max-width:780px}
+img.ph{width:100%;border-radius:22px;display:block}
+.cap{font-size:14px;color:var(--sub);margin:10px 4px 0}
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff;background:#2a211b}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero.jpg) 68% center/cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateX(0)}to{transform:scale(1.08) translateX(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,18,12,.72) 0%,rgba(25,18,12,.35) 40%,rgba(0,0,0,0) 62%)}
+.hero .txt{position:absolute;z-index:2;left:max(24px,6vw);bottom:12vh;max-width:540px}
+.hero .txt>*{opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .txt>*:nth-child(2){animation-delay:.25s}.hero .txt>*:nth-child(3){animation-delay:.5s}.hero .txt>*:nth-child(4){animation-delay:.75s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .eyebrow{color:#f0d6bb}
+.hero p{font-size:19px;opacity:.94}
+.hero .dots{display:flex;gap:10px;margin-top:22px}
+.hero .dots i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.25;animation:day 5s infinite}
+.hero .dots i:nth-child(2){animation-delay:1s}.hero .dots i:nth-child(3){animation-delay:2s}.hero .dots i:nth-child(4){animation-delay:3s}.hero .dots i:nth-child(5){animation-delay:4s}
+@keyframes day{0%,100%{opacity:.25}20%,60%{opacity:1;box-shadow:0 0 12px #ffe7c2}}
+#bubbles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bub{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.25) 60%,rgba(255,255,255,0));animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-110vh);opacity:0}}
+.scroll{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;opacity:.8}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.stat b{display:block;font-size:32px;letter-spacing:-.02em}.stat span{color:var(--sub);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.card p{margin:.2em 0 0;color:var(--sub);font-size:15px}
+.pain b.big{display:block;font-size:24px;color:var(--acc);margin-bottom:6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.step .b{padding:18px 20px 22px}.step .n{font-size:13px;color:var(--acc);font-weight:700;letter-spacing:.1em}
+.step p{color:var(--sub);font-size:15px;margin:.2em 0 0}
+.dayline{display:flex;align-items:center;justify-content:center;gap:14px;aspect-ratio:4/3;background:linear-gradient(160deg,#2a211b,#5a3a28);color:#fff;flex-direction:column}
+.dayline .d{display:flex;gap:12px}.dayline .d i{width:16px;height:16px;border-radius:50%;background:#fff;opacity:.2;animation:day 5s infinite}
+.dayline .d i:nth-child(2){animation-delay:1s}.dayline .d i:nth-child(3){animation-delay:2s}.dayline .d i:nth-child(4){animation-delay:3s}.dayline .d i:nth-child(5){animation-delay:4s}
+.dayline small{opacity:.75;letter-spacing:.12em}
+/* colors */
+.swatches{display:flex;gap:14px;margin:22px 0 6px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:40px;padding:8px 18px 8px 8px;cursor:pointer;font:inherit}
+.sw i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.sw.on{border-color:var(--ink)}
+.colorview{position:relative;border-radius:22px;overflow:hidden}
+.colorview img{display:block;width:100%}
+.colorview .mask{position:absolute;top:0;bottom:0;width:33.4%;background:rgba(251,248,243,.78);transition:opacity .5s}.colorview .mask.off{opacity:0}
+/* structure */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#f3ede4;font-size:14px}
+td.h{background:#fbf6ef;font-weight:600;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.flow .card h3{display:flex;gap:8px;align-items:center}
+.flow .card h3 i{width:12px;height:12px;border-radius:50%}
+.sec svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:22px}
+ul.clean{padding-left:18px;margin:.4em 0}ul.clean li{margin:.3em 0}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.price .card b{font-size:40px;letter-spacing:-.02em;display:block}
+.closing{position:relative;color:#fff;min-height:80vh;display:flex;align-items:flex-end;background:#222 url(img/friends.jpg) center/cover}
+.closing::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.closing .wrap{position:relative;padding-bottom:72px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{padding:48px 0;color:var(--sub);font-size:14px}
+footer a{color:var(--sub)}
+@media(max-width:900px){.stats,.steps,.flow{grid-template-columns:1fr 1fr}.grid2,.grid3,.price{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero .txt>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div id="bubbles"></div>
+  <div class="txt">
+    <div class="eyebrow">HUROM DONGDONG · Home Makgeolli Maker</div>
+    <h1>휴롬 동동</h1>
+    <p>쌀과 누룩, 물을 넣고 버튼 하나. 닷새 뒤, 세계 어디서든 갓 빚은 생막걸리를 따릅니다.</p>
+    <div class="dots" aria-label="발효 5일 표시"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">한 줄</div>
+    <h2 class="reveal">온도를 지키고, 저어 주고, 다 되면 알려 주는<br>막걸리 전용 조리대 가전</h2>
+    <p class="lead reveal">옹기 모양 받침이 유리 주전자를 25°C로 데우고, 바닥의 자석 젓개가 처음 이틀 동안 천천히 저어 줍니다. 닷새째 불빛이 다 켜지면 망 바구니를 들어 올리고 그대로 따르면 됩니다.</p>
+    <div class="stats reveal">
+      <div class="stat"><b>1.5L</b><span>한 번에 빚는 양 (750ml 두 병)</span></div>
+      <div class="stat"><b>5일</b><span>발효 3일 + 15°C 숙성 2일</span></div>
+      <div class="stat"><b>버튼 1개</b><span>앱 없이, 불빛 5개로 날짜 표시</span></div>
+      <div class="stat"><b>3색</b><span>백자 · 옹기 · 청자</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">왜 필요한가</div>
+    <h2 class="reveal">생막걸리는 바다를 건너지 못합니다</h2>
+    <div class="grid3">
+      <div class="card pain reveal"><b class="big">살아 있는 술</b><h3>그래서 수출이 어렵다</h3><p>생막걸리는 효모가 살아 있어 배로 몇 주 가는 동안 시어지고 병이 부풉니다. 해외 매장의 막걸리는 대부분 열로 살균한 술입니다.</p></div>
+      <div class="card pain reveal"><b class="big">키트는 있다</b><h3>하지만 실패가 잦다</h3><p>해외에서는 쌀가루와 누룩만 든 키트가 $17~30에 팔립니다. 집 온도는 밤낮으로 바뀌고, 하루 두 번 젓기는 잊기 쉽고, 거르기는 손이 많이 갑니다.</p></div>
+      <div class="card pain reveal"><b class="big">기계는 없다</b><h3>막걸리 전용 가전의 빈자리</h3><p>온도를 맞추고 저어 주는 막걸리 전용 가정용 기기는 국내에도 해외에도 없습니다. 요거트 메이커나 밥솥을 빌려 씁니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">이렇게 씁니다</div>
+    <h2 class="reveal">붓고, 누르고, 기다리고, 따른다</h2>
+    <div class="steps">
+      <div class="step reveal"><img src="img/fill.jpg" alt="동동 팩과 물 넣기"><div class="b"><div class="n">01 · 넣기</div><h3>동동 팩 + 물 1.2L</h3><p>익혀 말린 쌀과 누룩이 든 팩 하나를 망 바구니에 붓고 물을 채웁니다. 밥을 지을 필요가 없습니다.</p></div></div>
+      <div class="step reveal"><img src="img/hero.jpg" alt="버튼 누르기" style="object-position:72% center"><div class="b"><div class="n">02 · 누르기</div><h3>버튼 한 번</h3><p>25°C를 지키고, 처음 48시간은 4시간마다 1분씩 천천히 젓습니다. 뚜껑 밸브로 가스만 빠집니다.</p></div></div>
+      <div class="step reveal"><div class="dayline"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>DAY 1 — DAY 5</small></div><div class="b"><div class="n">03 · 기다리기</div><h3>하루에 불빛 하나</h3><p>3일 발효 뒤 스스로 15°C로 낮춰 2일 숙성합니다. 다섯 개가 다 켜지면 끝입니다.</p></div></div>
+      <div class="step reveal"><img src="img/lift.jpg" alt="망 바구니 들어 올리기"><div class="b"><div class="n">04 · 따르기</div><h3>바구니를 들면 끝</h3><p>망 바구니를 들어 주둥이에 걸어 두면 술만 아래로 빠집니다. 주전자째 들고 바로 따릅니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <div class="eyebrow reveal">디자인</div>
+      <h2 class="reveal">한국 도자기 세 가지 색</h2>
+      <p class="lead reveal">받침을 감싸는 몸통은 옹기의 둥근 배를 닮았습니다. 위로는 투명한 유리 주전자가 올라와 뽀얀 술과 올라오는 기포가 그대로 보입니다. 부엌에 두는 기계가 아니라 식탁에 올리는 그릇이 됩니다.</p>
+      <div class="swatches reveal">
+        <button class="sw" data-x="0"><i style="background:var(--baekja)"></i>백자 화이트</button>
+        <button class="sw on" data-x="1"><i style="background:var(--onggi)"></i>옹기 브라운</button>
+        <button class="sw" data-x="2"><i style="background:var(--cheongja)"></i>청자 그린</button>
+      </div>
+      <p class="cap reveal">몸통은 PP에 도자기 질감 무광 도장, 받침과 뚜껑은 백자 화이트로 통일합니다. 받침 앞에는 「HUROM」 음각과 버튼, 불빛 5개만 둡니다.</p>
+    </div>
+    <div class="colorview reveal"><img src="img/colors.jpg" alt="백자·옹기·청자 3색"><div class="mask" style="left:0"></div><div class="mask" style="left:33.3%"></div><div class="mask" style="left:66.6%"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="structure">
+  <div class="wrap">
+    <div class="eyebrow reveal">구조</div>
+    <h2 class="reveal">전기는 받침에만, 위는 모두 떼어 씻습니다</h2>
+    <div class="grid2">
+      <div class="reveal"><img class="ph" src="img/parts.jpg" alt="부품 펼침"><p class="cap">아래부터 받침 · 옹기 몸통 · 유리 주전자 · 망 바구니 · 뚜껑. 자석 젓개는 망 바구니 바닥 안쪽 가운데 핀에 끼웁니다.</p></div>
+      <div class="reveal">
+        <svg viewBox="0 0 520 560" role="img" aria-label="단면도">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker>
+          <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f86ea"/></marker></defs>
+          <!-- base 0-6cm : y 500-440 (10px/cm) -->
+          <rect x="160" y="440" width="200" height="60" rx="14" fill="#f4f1ea" stroke="#8b8076"/>
+          <rect x="175" y="490" width="170" height="6" fill="#bbb"/>
+          <rect x="215" y="462" width="90" height="12" rx="3" fill="#9aa"/><text x="260" y="472" font-size="10" text-anchor="middle" fill="#fff">펠티어+방열판</text>
+          <rect x="190" y="478" width="40" height="10" fill="#666"/><text x="210" y="486" font-size="8" fill="#fff" text-anchor="middle">팬</text>
+          <rect x="290" y="478" width="50" height="10" fill="#4a7"/><text x="315" y="486" font-size="8" fill="#fff" text-anchor="middle">기판</text>
+          <circle cx="260" cy="452" r="0" />
+          <rect x="235" y="446" width="50" height="10" rx="2" fill="#a33"/><text x="260" y="454" font-size="8" fill="#fff" text-anchor="middle">모터+자석</text>
+          <rect x="190" y="436" width="140" height="5" fill="#b9c2c9"/>
+          <!-- sleeve 6-18cm : y 440-320 -->
+          <path d="M175,440 C140,410 140,350 180,320 L340,320 C380,350 380,410 345,440 Z" fill="#6b4430" opacity=".9"/>
+          <!-- jar 6.5-30 : y 435-200 -->
+          <path d="M190,435 L190,215 Q190,205 200,205 L320,205 Q330,205 330,215 L330,435 Z" fill="rgba(220,235,245,.55)" stroke="#7aa" stroke-width="2"/>
+          <path d="M330,240 C370,240 370,330 330,330" fill="none" stroke="#7aa" stroke-width="6"/>
+          <rect x="193" y="260" width="134" height="173" fill="#f1ece1"/>
+          <!-- basket -->
+          <rect x="203" y="230" width="114" height="196" fill="none" stroke="#777" stroke-dasharray="3 3" stroke-width="2"/>
+          <rect x="203" y="420" width="114" height="6" fill="#999"/>
+          <rect x="235" y="410" width="50" height="8" rx="3" fill="#fff" stroke="#555"/><text x="260" y="404" font-size="9" text-anchor="middle">젓개</text>
+          <!-- lid 30-32 -->
+          <rect x="185" y="188" width="150" height="18" rx="6" fill="#f4f1ea" stroke="#8b8076"/>
+          <rect x="252" y="178" width="16" height="10" rx="3" fill="#ccc"/>
+          <!-- flows -->
+          <path d="M150,500 L150,470 L205,470" stroke="#2f86ea" stroke-width="2" fill="none" marker-end="url(#ab)"/>
+          <path d="M330,470 L380,470 L380,500" stroke="#2f86ea" stroke-width="2" fill="none" marker-end="url(#ab)"/>
+          <path d="M260,436 L260,380" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar)"/>
+          <path d="M260,176 L260,140" stroke="#888" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ab)"/>
+          <!-- labels -->
+          <g font-size="12" fill="#333">
+            <text x="400" y="196">뚜껑 · 가스 밸브</text><line x1="338" y1="192" x2="396" y2="192" stroke="#bbb"/>
+            <text x="400" y="240">망 바구니(거름망)</text><line x1="318" y1="236" x2="396" y2="236" stroke="#bbb"/>
+            <text x="400" y="290">유리 주전자 2.5L</text><line x1="368" y1="286" x2="396" y2="286" stroke="#bbb"/>
+            <text x="400" y="380">옹기 몸통(단열)</text><line x1="372" y1="376" x2="396" y2="376" stroke="#bbb"/>
+            <text x="400" y="440">데움·식힘 판</text><line x1="332" y1="438" x2="396" y2="438" stroke="#bbb"/>
+            <text x="400" y="505">받침 · 24V</text><line x1="362" y1="500" x2="396" y2="500" stroke="#bbb"/>
+            <text x="268" y="160" fill="#666">CO₂만 빠짐</text>
+            <text x="268" y="398" fill="#c0392b">열</text>
+            <text x="40" y="465" fill="#2f86ea">방열 바람</text>
+            <text x="40" y="482" fill="#2f86ea">아래로 들어와</text>
+            <text x="40" y="499" fill="#2f86ea">뒤로 나감</text>
+          </g>
+          <text x="20" y="30" font-size="13" fill="#888">단면 · 높이 32cm · 지름 20cm</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px" class="reveal">칸 나누기 (아래 → 위)</h3>
+    <table class="reveal">
+      <thead><tr><th>높이</th><th>칸</th><th>들어 있는 것</th><th>떼는가 · 이음</th></tr></thead>
+      <tbody>
+        <tr><td class="h">0~6cm</td><td>받침 (마른 칸)</td><td>24V 입력 · 기판 · 펠티어 1장 + 방열판 + 팬 · 기어 모터 + 구동 자석 · 버튼 1개 · 불빛 5개 · 윗면 알루미늄 데움·식힘 판 + 온도 센서</td><td>고정 · 전기는 여기에만</td></tr>
+        <tr><td class="h">6~18cm</td><td>옹기 몸통</td><td>이중벽 단열 몸통. 주전자 아래쪽을 감싸 온도를 지킴</td><td>받침에 고정 · 부품 없음</td></tr>
+        <tr><td class="h">6.5~30cm</td><td>유리 주전자 2.5L</td><td>붕규산 유리, 평평한 바닥 · 손잡이 · 주둥이 · 채움선 2L</td><td>위로 들어 뺌 · 이음 없음 · 식기세척기</td></tr>
+        <tr><td class="h">7~29cm</td><td>망 바구니 + 젓개</td><td>304 스테인리스 고운 망 · 접는 손잡이 · 바닥 가운데 핀에 자석 젓개</td><td>들어 뺌 · 이음 없음 · 식기세척기</td></tr>
+        <tr><td class="h">30~32cm</td><td>뚜껑</td><td>실리콘 패킹 · 한쪽으로만 열리는 실리콘 가스 밸브</td><td>들어 뺌 · 이음 없음</td></tr>
+      </tbody>
+    </table>
+
+    <div class="flow">
+      <div class="card reveal"><h3><i style="background:#c0392b"></i>열</h3><p>펠티어가 판을 데우거나 식혀 주전자 바닥으로 전합니다. 젓개가 섞어 온도가 고르고, 옹기 몸통이 막아 줍니다. 발효 25°C, 숙성 15°C.</p></div>
+      <div class="card reveal"><h3><i style="background:#555"></i>젓기</h3><p>받침의 구동 자석이 유리 너머 젓개를 돌립니다. 분당 30회로 천천히, 처음 48시간만. 걸리면 거꾸로 돌려 풉니다.</p></div>
+      <div class="card reveal"><h3><i style="background:#999"></i>가스</h3><p>발효 가스는 뚜껑 밸브로만 나갑니다. 밸브가 막혀도 뚜껑이 얹힌 구조라 살짝 들려 압력이 쌓이지 않습니다.</p></div>
+      <div class="card reveal"><h3><i style="background:#2f86ea"></i>바람 · 전기</h3><p>방열 바람은 받침 아래 둘레 슬릿으로 들어와 뒤로 나갑니다. 전기는 24V 어댑터에서 받침까지만, 떼는 부품에는 전선이 없습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">사양</div>
+    <h2 class="reveal">주요 사양</h2>
+    <table class="reveal">
+      <tbody>
+        <tr><td class="h">크기 · 무게</td><td>지름 20 × 높이 32cm · 약 2.4kg(빈 상태)</td></tr>
+        <tr><td class="h">용량</td><td>주전자 2.5L · 채움 2L · 완성 막걸리 약 1.5L</td></tr>
+        <tr><td class="h">온도</td><td>발효 25°C ± 1 · 숙성 15°C · 실내 15~30°C에서 사용</td></tr>
+        <tr><td class="h">젓기</td><td>자석 커플링 · 분당 30회 · 처음 48시간 4시간마다 1분</td></tr>
+        <tr><td class="h">조작</td><td>버튼 1개(누르면 시작 · 길게 누르면 숙성 건너뛰기) · 불빛 5개 · 앱 없음</td></tr>
+        <tr><td class="h">전원</td><td>24V 외장 어댑터 · 최대 60W</td></tr>
+        <tr><td class="h">재질(닿는 부품)</td><td>붕규산 유리 · 304 스테인리스 · 식품용 실리콘 · PP</td></tr>
+        <tr><td class="h">씻기</td><td>주전자 · 망 바구니 · 젓개 · 뚜껑 식기세척기 가능</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">온도·시간은 시제품 실험 전 목표치입니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">시장</div>
+    <h2 class="reveal">해외에는 가루 키트뿐입니다</h2>
+    <table class="reveal">
+      <thead><tr><th>지금 파는 것</th><th>가격</th><th>들어 있는 것</th></tr></thead>
+      <tbody>
+        <tr><td>상상촌 막걸리 키트 (1L분)</td><td>약 $17</td><td>가루 · 누룩</td></tr>
+        <tr><td>K-Makgeolli 3가지 맛 키트</td><td>$24.99 / 통 포함 $29.99</td><td>가루 · 누룩 (+통)</td></tr>
+        <tr><td>eBay 막걸리 키트</td><td>$14~60</td><td>가루 · 누룩</td></tr>
+        <tr><td><b>휴롬 동동</b></td><td><b>기기 + 동동 팩</b></td><td><b>온도 · 젓기 · 거르기 · 숙성까지</b></td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top:36px;align-items:start">
+      <div class="card reveal"><h3>첫 시장 · 미국</h3><p>미국 연방법(TTB)은 성인이 집에서 개인·가족용 와인과 맥주를 빚는 것을 허용하고, 증류만 금합니다. 한인·아시아 마트(H Mart, Weee!)와 K-푸드 팬층이 이미 키트를 사고 있습니다.</p></div>
+      <div class="card reveal"><h3>고객</h3><ul class="clean"><li>키트를 사 봤지만 실패한 K-푸드 팬</li><li>해외에 사는 한국인 가족 — 고향의 생막걸리</li><li>사워도우 · 콤부차를 빚는 홈 발효 취미층</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">사업 구조</div>
+    <h2 class="reveal">기기 한 번, 팩은 계속</h2>
+    <div class="price">
+      <div class="card reveal"><span class="eyebrow">기기</span><b>$149</b><p>3색 중 선택 · 동동 팩 3개 포함</p></div>
+      <div class="card reveal"><span class="eyebrow">동동 팩</span><b>$9.90</b><p>1.5L 한 번 분량 · 익혀 말린 쌀 + 누룩 · 기본 · 복숭아 · 유자 맛</p></div>
+    </div>
+    <p class="lead reveal" style="margin-top:24px">한 달에 두 번 빚는 집이면 1년에 팩 48개입니다. 기기는 문을 열고, 팩이 계속 돌아옵니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2" style="align-items:start">
+    <div>
+      <div class="eyebrow reveal">안전 · 인증</div>
+      <h2 class="reveal">낮은 전압, 열지 않는 술</h2>
+      <ul class="clean reveal">
+        <li>24V 저전압 · 어댑터는 UL/FCC(미국), KC(한국) 인증품</li>
+        <li>닿는 부품 FDA 식품 접촉 기준 소재 · 납 없는 붕규산 유리</li>
+        <li>과열 차단: 판 온도 센서 + 온도 퓨즈, 펠티어 40°C 넘으면 꺼짐</li>
+        <li>증류 기능 없음 · 판매용이 아닌 집에서 마실 술만 빚는 기기</li>
+        <li>무선 없음 · 전파 인증 불필요</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow reveal">다음 단계</div>
+      <h2 class="reveal">먼저 확인할 것</h2>
+      <ul class="clean reveal">
+        <li><b>벤치 3병</b> — 같은 팩으로 「그대로 / 온도만 / 온도+젓기」 비교, 맛·도수·실패율</li>
+        <li><b>젓개 힘</b> — 첫날 걸쭉한 술밥을 자석 커플링이 돌리는지(유리 4mm 너머)</li>
+        <li><b>숙성 15°C</b> — 실내 25°C에서 펠티어 1장으로 몇 시간에 도달하는지</li>
+        <li><b>상표</b> — KIPRIS · USPTO 가전 분류 「HUROM DONGDONG」</li>
+        <li><b>동동 팩</b> — 익혀 말린 쌀 + 누룩 OEM 업체 견적</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#f0d6bb">HUROM DONGDONG</div>
+    <h2 style="margin-bottom:.2em">오늘 저녁, 집에서 빚은 막걸리 한잔</h2>
+    <p style="max-width:560px;opacity:.92">뉴욕에서도, 베를린에서도, 방콕에서도.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    참고: <a href="https://reach.dog/shop/korean-lifestyle/products/the-makgeolli-korean-traditional-organic-rice-wine-home-brewing-diy-kit-set-7-1oz">상상촌 키트</a> ·
+    <a href="https://reach.dog/shop/rootterracom/products/k-makgeolli-diy-kit-3-flavors-with-container">K-Makgeolli 키트</a> ·
+    <a href="https://www.sayweee.com/en/product/K-Makgeolli-DIY-Kit-Traditional-Korean-Rice-Wine-Making-Kit-3-Flavors/2170800">Weee!</a> ·
+    <a href="https://www.ebay.com/p/1475315006">eBay</a> ·
+    <a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/beer/beer-faqs">미국 TTB</a> ·
+    <a href="https://sunset.com/food-wine/wine-pairings/makgeolli-kit-at-home">해외 막걸리 키트 소개(Sunset)</a><br>
+    © HUROM · 이미지는 디자인 컨셉입니다.
+  </div>
+</footer>
+
+<script>
+// 기포
+const B=document.getElementById('bubbles');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bub';const z=4+Math.random()*14;
+s.style.cssText=`width:${z}px;height:${z}px;left:${45+Math.random()*40}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;opacity:${.25+Math.random()*.5};--dx:${(Math.random()-.5)*80}px`;B.appendChild(s)}
+// 나타나기
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// 색 고르기: 고른 색만 밝게
+const ms=document.querySelectorAll('.colorview .mask');
+function pick(x){ms.forEach((el,i)=>el.classList.toggle('off',i===x));document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',+s.dataset.x===x))}
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>pick(+s.dataset.x));pick(1);
+</script>
+</body>
+</html>
